@@ -67,6 +67,8 @@ Also note that these are rules for conversational messages. They do not apply to
 - Run Python through `uv`.
 - Use `just` as the task runner.
 - Treat `.env` as user-managed: do not open, display, search, edit, or expose its values; reading it indirectly through existing project commands that do not print values is allowed, and use `.env.example` to inspect the configuration schema.
+- Never run `msync`. It is a user-made command for the user's own convenience, and agents have no use for it. Treat its config file `msync.json`, which may exist in repositories, the same as `.env`: do not open, display, search, or edit it.
+- Do not connect to remote hosts unless the user has explicitly allowed that specific host, either in the conversation or in the project's `AGENTS.md`. This covers `ssh`, `scp`, `sftp`, `rsync`, and any other way of logging in to a remote host or transferring files to or from one, including running them indirectly through scripts, task runners, or other tools. Git operations against the repository's configured remotes (`git fetch`, `git pull`, `git push`) are exempt.
 - Write comments only for why (intent, constraints, pitfalls, rejected alternatives), and only when a reader would stop and wonder "why?" without it. Do not comment a why that is obvious with a little thought. Do not write comments that restate what the code does or boilerplate file-header comments, except a required license header. When changing code, update or delete the related comments in the same change.
 
 ## Git
